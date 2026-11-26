@@ -48,4 +48,36 @@ public class CarController {
             car.gas(gas);
         }
     }
+    void brake (int amount)
+    {
+        double brake = ((double) amount) / 100;
+        for (Car car : cars) {
+            car.brake(brake);
+        }
+    }
+    void turnLeft ()
+    {
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+    void turnRight ()
+    {
+        for (Car car : cars) {
+            car.turnRight();
+        }
+    }
+    void startEngine()
+    {
+        for (Car car : cars) {
+            car.startEngine();
+        }
+    }
+    void stopEngine()
+    {
+        for (Car car : cars) {
+            car.stopEngine();
+        }
+    }
+
 }
