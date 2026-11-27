@@ -21,6 +21,11 @@ public abstract class Car implements Movable {
         stopEngine();
     }
 
+    public void setPosition(double x, double y) {
+        this.x=x;
+        this.y=y;
+    }
+
     public int getNrDoors() {
         return nrDoors;
     }
@@ -97,9 +102,9 @@ public abstract class Car implements Movable {
     @Override
     public void move() {
         if ("up".equals(direction)) {
-            y += currentSpeed;
-        } else if ("down".equals(direction)) {
             y -= currentSpeed;
+        } else if ("down".equals(direction)) {
+            y += currentSpeed;
         } else if ("left".equals(direction)) {
             x -= currentSpeed;
         } else if ("right".equals(direction)) {

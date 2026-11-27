@@ -32,14 +32,34 @@ public class CarController {
         public void actionPerformed(ActionEvent e) {
             for (Car car : cars) {
                 car.move();
-                int x = (int) Math.round(car.getX());
-                int y = (int) Math.round(car.getY());
-                frame.drawPanel.moveit(x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
+                double x = car.getX();
+                double y = car.getY();
+                int carWidth = frame.drawPanel.getCarWidth(car);
+                int carHeight = frame.drawPanel.getCarHeight(car);
+                int panelWidth = frame.drawPanel.getWidth();
+                int panelHeight = frame.drawPanel.getHeight();
+                if (x<0 || x + carWidth > panelWidth || y<0 || y + carHeight > panelHeight){
+                    car.stopEngine();
+                    if (x < 0) {
+                        x = 0;
+                    }
+                    if (x + carWidth > panelWidth){
+                        x = panelWidth - carWidth;
+                    }
+                    if (y<0){
+                        y=0;
+                    }
+                    if (y + carHeight > panelHeight) {
+                        y = panelHeight - carHeight;
+                    }
+                    car.setPosition(x,y);
+                    car.turnLeft();
+                    car.turnLeft();
+                    car.startEngine();
+                }
             }
-
+            // repaint() calls the paintComponent method of the panel
+            frame.drawPanel.repaint();
         }
     }
     void gas(int amount) {
@@ -77,6 +97,22 @@ public class CarController {
     {
         for (Car car : cars) {
             car.stopEngine();
+        }
+    }
+    void turboOn() {
+        for (Car car : cars) {
+            if (car instanceof Saab95) {
+                Saab95 saab = (Saab95) car;
+                saab.setTurboOn();
+            }
+        }
+    }
+    void turboOff(){
+        for (Car car : cars) {
+            if (car instanceof Saab95) {
+                Saab95 saab = (Saab95) car;
+                saab.setTurboOff();
+            }
         }
     }
 
